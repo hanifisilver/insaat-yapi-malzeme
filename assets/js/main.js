@@ -3,7 +3,13 @@
   
 /* 1. Proloder */
     $(window).on('load', function () {
-      $('#preloader-active').delay(450).fadeOut('slow');
+      var $pre = $('#preloader-active');
+      $pre.delay(450).fadeOut('slow', function () {
+        $pre.addClass('is-hidden').hide().css({ display: 'none', height: 0, overflow: 'hidden' });
+      });
+      setTimeout(function () {
+        $pre.addClass('is-hidden').hide().css({ display: 'none', height: 0, overflow: 'hidden' });
+      }, 3000);
       $('body').delay(450).css({
         'overflow': 'visible'
       });
@@ -17,7 +23,8 @@
       menu.slicknav({
         prependTo: ".mobile_menu",
         closedSymbol: '+',
-        openedSymbol:'-'
+        openedSymbol:'-',
+        label: 'MENÜ'
       });
     };
 

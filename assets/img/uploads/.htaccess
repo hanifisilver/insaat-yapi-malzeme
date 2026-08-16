@@ -1,0 +1,4 @@
+# uploads klasörü - doğrudan PHP çalıştırma kapalı
+<FilesMatch "\.php$">
+  Require all denied
+</FilesMatch>

@@ -1,37 +1,67 @@
 <?php
+/**
+ * İletişim formu işleyici — sadece JSON döner
+ */
+ob_start();
 
-    $to = "rockybd1995@gmail.com";
-    $from = $_REQUEST['email'];
-    $name = $_REQUEST['name'];
-    $subject = $_REQUEST['subject'];
-    $number = $_REQUEST['number'];
-    $cmessage = $_REQUEST['message'];
+require_once __DIR__ . '/includes/data.php';
 
-    $headers = "From: $from";
-	$headers = "From: " . $from . "\r\n";
-	$headers .= "Reply-To: ". $from . "\r\n";
-	$headers .= "MIME-Version: 1.0\r\n";
-	$headers .= "Content-Type: text/html; charset=ISO-8859-1\r\n";
+// Önceki include'lardan sızan çıktıyı temizle
+ob_end_clean();
+header('Content-Type: application/json; charset=utf-8');
 
-    $subject = "You have a message from your Bitmap Photography.";
+$name = trim((string) ($_POST['name'] ?? ''));
+$email = trim((string) ($_POST['email'] ?? ''));
+$phoneRaw = trim((string) ($_POST['phone'] ?? ''));
+$subject = trim((string) ($_POST['subject'] ?? ''));
+$message = trim((string) ($_POST['message'] ?? ''));
 
-    $logo = 'img/logo.png';
-    $link = '#';
+$phone = preg_replace('/\D+/', '', $phoneRaw) ?? '';
+if (strpos($phone, '90') === 0 && strlen($phone) === 12) {
+    $phone = '0' . substr($phone, 2);
+}
 
-	$body = "<!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'><title>Express Mail</title></head><body>";
-	$body .= "<table style='width: 100%;'>";
-	$body .= "<thead style='text-align: center;'><tr><td style='border:none;' colspan='2'>";
-	$body .= "<a href='{$link}'><img src='{$logo}' alt=''></a><br><br>";
-	$body .= "</td></tr></thead><tbody><tr>";
-	$body .= "<td style='border:none;'><strong>Name:</strong> {$name}</td>";
-	$body .= "<td style='border:none;'><strong>Email:</strong> {$from}</td>";
-	$body .= "</tr>";
-	$body .= "<tr><td style='border:none;'><strong>Subject:</strong> {$csubject}</td></tr>";
-	$body .= "<tr><td></td></tr>";
-	$body .= "<tr><td colspan='2' style='border:none;'>{$cmessage}</td></tr>";
-	$body .= "</tbody></table>";
-	$body .= "</body></html>";
+if ($name === '' || $email === '' || $phone === '' || $subject === '' || $message === '') {
+    http_response_code(400);
+    echo json_encode([
+        'success' => false,
+        'error' => 'Lütfen ad, e-posta, telefon, konu ve mesaj alanlarını doldurun.',
+    ], JSON_UNESCAPED_UNICODE);
+    exit;
+}
 
-    $send = mail($to, $subject, $body, $headers);
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    http_response_code(400);
+    echo json_encode([
+        'success' => false,
+        'error' => 'Geçerli bir e-posta adresi girin.',
+    ], JSON_UNESCAPED_UNICODE);
+    exit;
+}
 
-?>
+if (strlen($phone) < 10) {
+    http_response_code(400);
+    echo json_encode([
+        'success' => false,
+        'error' => 'Geçerli bir telefon numarası girin.',
+    ], JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
+try {
+    save_contact_message([
+        'Name' => $name,
+        'Email' => $email,
+        'Phone' => $phone,
+        'Subject' => $subject,
+        'Message' => $message,
+        'Status' => 'Yeni',
+    ]);
+    echo json_encode(['success' => true], JSON_UNESCAPED_UNICODE);
+} catch (Throwable $e) {
+    http_response_code(500);
+    echo json_encode([
+        'success' => false,
+        'error' => 'Mesaj kaydedilemedi. Lütfen daha sonra tekrar deneyin.',
+    ], JSON_UNESCAPED_UNICODE);
+}

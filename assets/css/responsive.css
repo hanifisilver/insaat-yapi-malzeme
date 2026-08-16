@@ -1,32 +1,286 @@
-/* Normal desktop :1200px. */
-@media (min-width: 1200px) and (max-width: 1500px) {
+﻿/* =========================================================
+   Site-wide responsive overrides (loaded after style.css)
+   ========================================================= */
 
-
+img {
+  max-width: 100%;
+  height: auto;
 }
 
-
-/* Normal desktop :992px. */
-@media (min-width: 992px) and (max-width: 1200px) {
-
-
+/* ----- Logo & header (critical) ----- */
+.main-header .logo {
+  line-height: 1;
 }
 
- 
-/* Tablet desktop :768px. */
-@media (min-width: 768px) and (max-width: 991px) {
-
-
+.main-header .logo a {
+  display: inline-block;
+  line-height: 0;
 }
 
- 
-/* small mobile :320px. */
+.main-header .logo .big-logo img {
+  width: 100px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.main-header .logo .small-logo {
+  display: none;
+}
+
+.main-header .logo .small-logo img {
+  width: 48px;
+  max-width: 48px;
+  height: auto;
+  max-height: 48px;
+  object-fit: contain;
+  display: block;
+}
+
+/* Hamburger shows below lg; use compact logo there too */
+@media (max-width: 991px) {
+  .header-area .header-bottom {
+    padding: 8px 0;
+  }
+
+  .header-area .header-bottom > .container-fluid {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .header-area .header-bottom .row.align-items-center {
+    position: relative;
+    min-height: 64px;
+    flex-wrap: nowrap;
+  }
+
+  .header-area .header-bottom .logo {
+    padding: 6px 0;
+  }
+
+  .main-header .logo .big-logo {
+    display: none !important;
+  }
+
+  .main-header .logo .small-logo {
+    display: inline-block !important;
+  }
+
+  .main-header .logo .small-logo img {
+    width: 52px;
+    max-width: 52px;
+    max-height: 52px;
+  }
+
+  .header-area .header-bottom .row > [class*="col-xl-2"],
+  .header-area .header-bottom .row > [class*="col-lg-2"],
+  .header-area .header-bottom .row > [class*="col-md-1"] {
+    flex: 0 0 auto;
+    max-width: none;
+    width: auto;
+  }
+
+  .header-area .header-bottom .row > .col-12 {
+    position: static;
+    flex: 0 0 auto;
+    width: auto;
+    max-width: none;
+    margin-left: auto;
+  }
+
+  .mobile_menu {
+    position: static;
+    width: auto;
+    z-index: 99;
+  }
+
+  .slicknav_menu {
+    margin-top: 0 !important;
+  }
+
+  .header-area .slicknav_btn {
+    position: relative !important;
+    top: auto !important;
+    right: auto !important;
+    float: none !important;
+    margin: 0;
+  }
+
+  .slicknav_nav {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    background: #191a33;
+    margin-top: 0;
+    z-index: 100;
+    max-height: calc(100vh - 70px);
+    overflow-y: auto;
+  }
+
+  .slicknav_nav a {
+    color: #fff;
+    padding: 12px 18px;
+  }
+}
+
+@media (max-width: 575px) {
+  .main-header .logo .small-logo img {
+    width: 44px;
+    max-width: 44px;
+    max-height: 44px;
+  }
+
+  .header-area .header-bottom .row.align-items-center {
+    min-height: 56px;
+  }
+}
+
+@media (max-width: 991px) {
+  .slider-height {
+    min-height: 520px;
+  }
+
+  .slider-area .hero__caption h1 {
+    font-size: 42px !important;
+    line-height: 1.1 !important;
+  }
+
+  .slider-area .hero__caption .stock-text h2 {
+    font-size: 42px !important;
+  }
+}
+
+@media (max-width: 575px) {
+  .slider-height {
+    min-height: 420px;
+  }
+
+  .slider-area .hero__caption {
+    padding-top: 90px;
+  }
+
+  .slider-area .hero__caption h1 {
+    font-size: 32px !important;
+  }
+
+  .slider-area .hero__caption .stock-text h2 {
+    font-size: 32px !important;
+  }
+
+  .slider-area .hero__caption .hero-text1,
+  .slider-area .hero__caption .hero-text2 {
+    font-size: 14px;
+  }
+}
+
 @media (max-width: 767px) {
+  .slider-height2 {
+    min-height: 280px;
+  }
 
- 
+  .hero-cap h2,
+  .hero-cap h2 span {
+    font-size: 28px !important;
+  }
+
+  .section-tittle .front-text h2 {
+    font-size: 28px !important;
+  }
+
+  .section-tittle span.back-text {
+    font-size: 48px !important;
+  }
+
+  .single-services,
+  .single-cat,
+  .gallery-area .single-gallery {
+    margin-bottom: 20px;
+  }
+
+  .count-down-area .single-counter,
+  .count-area .single-counter {
+    margin-bottom: 24px;
+    text-align: center;
+  }
+
+  .about-area .about-caption,
+  .about-low-area .about-caption {
+    margin-top: 24px;
+  }
+
+  .btn {
+    white-space: normal;
+  }
+
+  .contact-form-area,
+  .form-wrapper,
+  .contact-info {
+    margin-bottom: 24px;
+  }
+
+  .contact-form-area input,
+  .contact-form-area textarea,
+  #contactForm input,
+  #contactForm textarea {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .map-wrapper iframe,
+  .contact-map iframe,
+  iframe[src*="google.com/maps"] {
+    width: 100% !important;
+    max-width: 100%;
+    min-height: 260px;
+  }
+
+  .footer-area {
+    padding-top: 50px;
+  }
+
+  .footer-area .footer-tittle,
+  .footer-area .footer-pera {
+    margin-bottom: 28px;
+  }
+
+  .footer-area .footer-form form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .footer-area .footer-form form input {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .footer-bottom-area .footer-copy-right,
+  .footer-bottom-area .footer-social {
+    text-align: center;
+  }
 }
- 
-/* Large Mobile :480px. */
+
+@media (max-width: 991px) {
+  body {
+    overflow-x: hidden;
+  }
+
+  .slick-list {
+    overflow: hidden;
+  }
+
+  .container,
+  .container-fluid {
+    max-width: 100%;
+  }
+}
+
 @media only screen and (min-width: 480px) and (max-width: 767px) {
-.container {width:450px}
- 
+  .container {
+    width: auto;
+    max-width: 100%;
+    padding-left: 15px;
+    padding-right: 15px;
+  }
 }
